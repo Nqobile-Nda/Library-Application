@@ -1,0 +1,76 @@
+<h2> Book Inventory</h2>
+
+<form method="GET" action="{{ url_for('view_books') }}">
+  <input type="text" name="search" placeholder="Search by title or author" value="{{ search_query or '' }}">
+  <select name="filter">
+    <option value="">All</option>
+    <option value="available" {% if filter_by == 'available' %}selected{% endif %}>Available Only</option>
+  </select>
+  <button type="submit">Search</button>
+</form>
+
+<br>
+
+<a href="{{ url_for('add_book') }}">➕ Add Book</a>
+
+<ul>
+  {% for book in books %}
+    <li>
+      <strong>{{ book.title }}</strong> by {{ book.author }} ({{ book.quantity }} in stock)
+      {% if book.category %}
+        - Category: {{ book.category.name }}
+      {% endif %}
+
+      <!-- Edit button -->
+      <form action="{{ url_for('edit_book', book_id=book.id) }}" method="GET" style="display:inline;">
+        <button type="submit">✏️ Edit</button>
+      </form>
+
+      <!-- Delete button -->
+      <form action="{{ url_for('delete_book', book_id=book.id) }}" method="POST" style="display:inline;">
+        <button type="submit">🗑 Delete</button>
+      </form>
+
+      <!-- Borrow button -->
+      {% if book.quantity > 0 %}
+        <form action="{{ url_for('borrow_book', book_id=book.id) }}" method="GET" style="display:inline;">
+          <button type="submit">📥 Borrow</button>
+        </form>
+      {% else %}
+        <span style="color:red;">Out of Stock</span>
+      {% endif %}
+    </li>
+  {% else %}
+    <li>No books found.</li>
+  {% endfor %}
+</ul>
+
+<hr>
+
+<h3>📖 My Borrowed Books</h3>
+<ul>
+  {% for borrow in current_user.borrows %}
+    <li>
+      {{ borrow.book.title }} - Borrowed on {{ borrow.borrow_date.strftime('%Y-%m-%d') }}
+      {% if borrow.return_date %}
+        (Returned on {{ borrow.return_date.strftime('%Y-%m-%d') }})
+      {% else %}
+        {% set days_borrowed = (now - borrow.borrow_date).days %}
+        {% if days_borrowed > 14 %}
+          <span style="color:red;">Overdue!</span>
+        {% endif %}
+        <a href="{{ url_for('return_book', borrow_id=borrow.id) }}">🔄 Return</a>
+      {% endif %}
+    </li>
+  {% else %}
+    <li>You haven’t borrowed any books.</li>
+  {% endfor %}
+</ul>
+    <a href="/names">View Names</a>
+    |
+    <a href="{{ url_for('view_categories') }}">View Categories</a> 
+    |
+    <a href="{{ url_for('index') }}">Logout</a>
+<footer>
+  <p>&copy; Web Library</p>
+</footer>

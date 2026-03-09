@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library App</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Welcome to Web Library 📚</h2>
+    <p>What's your name?</p>
+    <form action="{{ url_for('login') }}" method="get">
+        <input type="text" name="name" placeholder="Enter your name" required>
+        <input type="submit" value="Proceed to Login">
+    </form>
+
+    <footer>
+        <p>&copy; Web Library</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<h2>Categories</h2>
+<a href="{{ url_for('add_category') }}">Add New Category</a>
+
+<ul>
+  {% for cat in categories %}
+    <li>
+      {{ cat.name }}
+        <button type="submit" onclick="return confirm('Delete this category?');">Delete</button>
+      </form>
+    </li>
+  {% else %}
+    <li>No categories found.</li>
+  {% endfor %}
+</ul>
+<a href="/books">Go back to the main page</a>

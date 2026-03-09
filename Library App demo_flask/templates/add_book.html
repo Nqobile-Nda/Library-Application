@@ -1,0 +1,16 @@
+<h2>Add New Book</h2>
+<form method="POST">
+  Title: <input type="text" name="title"><br>
+  Author: <input type="text" name="author"><br>
+  Quantity: <input type="number" name="quantity"><br>
+
+  Category:
+  <select name="category">
+    <option value="">Select Category</option>
+    {% for category in categories %}
+      <option value="{{ category.id }}">{{ category.name }}</option>
+    {% endfor %}
+  </select><br>
+
+  <button type="submit">Add Book</button>
+</form>

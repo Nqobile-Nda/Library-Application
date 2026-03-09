@@ -1,0 +1,14 @@
+<h2>My Borrowed Books</h2>
+<ul>
+{% for borrow in borrows %}
+  <div>
+    <h4>{{ borrow.book.title }}</h4>
+    <p>Borrowed on: {{ borrow.borrow_date.strftime('%Y-%m-%d') }}</p>
+    {% if not borrow.return_date %}
+      <a href="{{ url_for('return_book', borrow_id=borrow.id) }}">Return</a>
+    {% else %}
+      <p>Returned on: {{ borrow.return_date.strftime('%Y-%m-%d') }}</p>
+    {% endif %}
+  </div>
+{% endfor %}
+</ul>
